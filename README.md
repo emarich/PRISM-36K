@@ -28,12 +28,12 @@ PRISM-36K/
 │   ├── images.csv              # filename, model, prompt_id, iter, sha256, width, height (after image generation) 
 │── src/ 
 │   ├── generateMetadata.py     # file to generate files in the folder metadata/
-│   ├── generation.py           # Main image generation script (4 API models)
+│   ├── generation.py           # Main image generation script (Sana, PixArt-α, DALL·E 2, Stable Diffusion v1.4)
 ├── .env-template               # API keys (OPENAI_API_KEY, HUGGINGFACE_TOKEN, REPLICATE_API_TOKEN)
 │── changelog.md                # version history
-│── LICENSE.txt                 # CC-BY-4.0 license
+│── LICENSE                     # CC-BY-4.0 license
 ├── README.md                   # this file
-├── requirements.txt            # Python dependencies for API-based models
+├── requirements.txt            # Python dependencies for the models of generation.py
 ├── FuseDream/                  # FuseDream repository (cloned, separate environment)
 ├── VQGAN-CLIP/                 # VQGAN-CLIP repository (cloned, separate environment)
 └── images/                     # Output directory (created automatically after generation.py)
@@ -53,7 +53,7 @@ The `src/generation.py` script supports 4 different image generation models:
 - **NVIDIA Sana**: Efficient high-resolution image synthesis with linear diffusion transformer
 - **PixArt-α**: Fast training diffusion transformer for photorealistic text-to-image synthesis
 - **DALL·E 2** : Hierarchical text-conditional image generation (requires API key)
-- **Stable Diffusion v1.4**: Pre-trained model for diffusion-based synthesis
+- **Stable Diffusion v1.4**: Pre-trained model for diffusion-based synthesis, run locally with `diffusers` (50 PNDM steps, guidance scale 7.5, 512x512)
 
 ### Output Directory Structure
 
@@ -101,9 +101,9 @@ images/
 
 ## Quick Start
 
-### API-Based Models (Sana, PixArt, DALL·E 2, Stable Diffusion)
+### Models of `generation.py` (Sana, PixArt, DALL·E 2 via API; Stable Diffusion locally)
 
-The `requirements.txt` file in this directory contains dependencies for running the API-based models. These models share the same Python environment, recommended Python 3.11.
+The `requirements.txt` file in this directory contains dependencies for running the models of `generation.py`. These models share the same Python environment, recommended Python 3.11.
 
 conda create -n prism python=3.11
 
@@ -392,7 +392,6 @@ This will:
 - Read all prompts from `../metadata/prompts.csv`
 - Generate N images per prompt
 - Save to `../images/vqgan_clip/` with naming: `vqgan_clip_i_j.png`, etc.
-- Display progress and CLIP scores for each batch
 
 ---
 

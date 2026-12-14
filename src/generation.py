@@ -186,8 +186,16 @@ class StableDiffusionGenerator(ImageGenerator):
 
             for j in range(1, num_responses + 1):
                 try:
+                    # Default settings of the diffusers pipeline for SD v1.4, made
+                    # explicit: 50 PNDM steps, guidance scale 7.5, 512x512 output
                     with self.autocast("cuda"):
-                        result = self.pipe(prompt)
+                        result = self.pipe(
+                            prompt,
+                            num_inference_steps=50,
+                            guidance_scale=7.5,
+                            height=512,
+                            width=512,
+                        )
 
                     image = result.images[0]
 
